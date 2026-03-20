@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+/* MIRACOLO Design System — Palette: Riviera Blue, Signature Gold, True Black, Off-White, True White */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --riviera-blue: #18225c;
+  --signature-gold: #bf911f;
+  --true-black: #000000;
+  --off-white: #f2f3ed;
+  --true-white: #ffffff;
+
+  --background: var(--off-white);
+  --background-alt: var(--true-white);
+  --foreground: var(--true-black);
+  --foreground-muted: var(--riviera-blue);
+  --gold: var(--signature-gold);
+  --gold-light: #d4a84a;
+  --gold-muted: var(--signature-gold);
+  --button-dark: var(--true-black);
+  --gold-soft: rgba(191, 145, 31, 0.3);
+  --border: rgba(191, 145, 31, 0.3);
 }
 
 @theme inline {
+  --color-riviera-blue: var(--riviera-blue);
+  --color-signature-gold: var(--signature-gold);
+  --color-true-black: var(--true-black);
+  --color-off-white: var(--off-white);
+  --color-true-white: var(--true-white);
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-muted: var(--gold-muted);
+  --color-button-dark: var(--button-dark);
+  /* Primary typeface — use for all UI and editorial copy */
+  --font-sans: "GOTHAM", ui-sans-serif, system-ui, sans-serif;
+  /* Kept for Tailwind `font-serif` utility — same as sans (single family) */
+  --font-serif: "GOTHAM", ui-sans-serif, system-ui, sans-serif;
+  /* Editorial / display — Bembo (loaded via Typekit) */
+  --font-bembo: "bembo-mt-pro", ui-serif, Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes carousel-revolve-next {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes carousel-revolve-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-carousel-next {
+  animation: carousel-revolve-next 0.75s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.animate-carousel-prev {
+  animation: carousel-revolve-prev 0.75s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-carousel-next,
+  .animate-carousel-prev {
+    animation: none;
+  }
+}
+
+/* Accordion dropdown animation */
+.accordion-content {
+  animation: accordion-fade 0.3s ease-out;
+}
+
+@keyframes accordion-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-content {
+    animation: none;
+  }
 }
