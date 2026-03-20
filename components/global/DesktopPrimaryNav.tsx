@@ -6,8 +6,10 @@ import type { FocusEvent } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navLinks } from "@/content/navigation";
 import type { ProductCard } from "@/lib/shopify/queries";
-import { productGallerySrcAtListIndex } from "@/lib/product-gallery";
 import { getFlavourNotes } from "@/lib/utils/flavour-notes";
+
+/** Mega-nav product row thumbnails — `public/packshot.png`. */
+const NAV_PRODUCT_THUMB = "/packshot.png";
 
 const CLOSE_DELAY_MS = 200;
 
@@ -222,8 +224,7 @@ export function DesktopPrimaryNav({
         >
           <div className="border-t border-gold/15 py-3 pl-1 pr-0 md:pl-2 md:pr-0">
             <ul className="flex flex-col">
-              {products.map((product, listIndex) => {
-                const gallerySrc = productGallerySrcAtListIndex(listIndex);
+              {products.map((product) => {
                 const href = `/product/${product.handle}`;
                 const notes = getFlavourNotes(product);
                 return (
@@ -234,7 +235,7 @@ export function DesktopPrimaryNav({
                     >
                       <div className="relative h-[5.125rem] w-[4rem] shrink-0 self-start overflow-hidden rounded-[4px] bg-transparent">
                         <Image
-                          src={gallerySrc}
+                          src={NAV_PRODUCT_THUMB}
                           alt=""
                           fill
                           className="object-cover"

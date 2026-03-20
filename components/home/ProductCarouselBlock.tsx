@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { productGallerySrcForProductId } from "@/lib/product-gallery";
 import type { ProductCard as ProductCardType } from "@/lib/shopify/queries";
+
+/** Home carousel product image — `public/packshot.png`. */
+const CAROUSEL_PRODUCT_IMAGE = "/packshot.png";
 import { formatPrice } from "@/lib/utils/format";
 import { getFlavourNotes } from "@/lib/utils/flavour-notes";
 
@@ -97,7 +99,7 @@ export function ProductCarouselBlock({ products }: ProductCarouselBlockProps) {
             <div className="relative w-full shrink-0 lg:w-[42%] lg:max-w-md xl:w-[40%]">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[4px] bg-transparent md:aspect-[3/4]">
                 <Image
-                  src={productGallerySrcForProductId(product.id)}
+                  src={CAROUSEL_PRODUCT_IMAGE}
                   alt={product.title}
                   fill
                   className="object-cover transition-transform duration-500 ease-out group-hover/carousel:scale-[1.03]"
